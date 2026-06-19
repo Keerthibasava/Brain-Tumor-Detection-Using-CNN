@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Brain Tumor Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Brain Tumor Detection Using AI & ML</h1>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="file" required>
+
+        <br><br>
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    {% if image %}
+    <div class="image-box">
+        <img src="{{ url_for('static', filename='uploads/' + image) }}"
+             width="300">
+    </div>
+    {% endif %}
+
+    {% if prediction %}
+    <div class="result">
+        <h2>{{ prediction }}</h2>
+        <h3>Confidence: {{ confidence }}%</h3>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
